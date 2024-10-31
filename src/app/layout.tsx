@@ -5,8 +5,8 @@ import { ColorSchemeScript, MantineProvider } from "@mantine/core";
 import Noise from "@/components/Noise";
 
 export const metadata = {
-  title: "My Mantine app",
-  description: "I have followed setup instructions carefully",
+  title: "Joelle Hsu | Violist",
+  description: "Joelle Hsu is a violist based in New York City.",
 };
 
 export default function RootLayout({
