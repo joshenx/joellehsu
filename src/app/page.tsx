@@ -117,17 +117,6 @@ const Hero = () => {
   );
 };
 
-// unused
-export const Main = () => {
-  return (
-    <>
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <div></div>
-      </main>
-    </>
-  );
-};
-
 const Nav = () => {
   const { setIsHovering, setHoverValue } = useCursor();
 
