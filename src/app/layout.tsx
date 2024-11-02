@@ -2,7 +2,6 @@ import "@mantine/core/styles.css";
 import "./globals.css";
 
 import { ColorSchemeScript, MantineProvider } from "@mantine/core";
-import Noise from "@/components/Noise";
 
 export const metadata = {
   title: "Joelle Hsu | Violist",
@@ -21,7 +20,6 @@ export default function RootLayout({
       </head>
       <body>
         <MantineProvider>{children}</MantineProvider>
-        <Noise />
       </body>
     </html>
   );

@@ -1,101 +1,147 @@
+"use client";
 import Image from "next/image";
+import Noise from "@/components/Noise";
+import Cursor from "@/components/Cursor";
+import { useMedia } from "react-use";
+import { Button } from "@mantine/core";
+import { CursorProvider, useCursor } from "@/context/CursorContext";
+
+import { Inter, Libre_Caslon_Display } from "next/font/google";
+import { FlipWords } from "@/components/FlipWords";
+
+const inter = Inter({
+  weight: ["400", "500", "700", "800"],
+  subsets: ["latin"],
+});
+const libreCaslonDisplay = Libre_Caslon_Display({
+  weight: ["400"],
+  style: ["normal"],
+  subsets: ["latin"],
+});
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    <CursorProvider>
+      <style jsx global>{`
+        h1 {
+          font-family: ${libreCaslonDisplay.style.fontFamily};
+          font-size: 7rem;
+        }
+        body {
+          font-family: ${inter.style.fontFamily};
+        }
+      `}</style>
+      <div className={`w-screen h-fit bg-transparent px-4 py-4 `}>
+        <Nav />
+      </div>
+      <div className="">
+        {/* <Main /> */}
+        <Noise />
+        <Hero />
+      </div>
+      <Cursor />
+    </CursorProvider>
   );
 }
+
+const Hero = () => {
+  const isWide = useMedia("(min-width: 1200px)", true);
+  const { setIsHovering, setHoverValue } = useCursor();
+  return (
+    <>
+      <div
+        className={`w-screen h-screen max-w-full lg:max-w-[800px] px-8 pt-48 lg:px-0 cursor-default`}
+      >
+        <div
+          className={
+            "lg:absolute lg:left-1/4 lg:top-1/4 lg:max-w-[700px] flex flex-col gap-8 max-h-full"
+          }
+        >
+          <div>
+            <h1
+              className={"text-5xl sm:text-7xl lg:text-9xl w-fit"}
+              onMouseOver={() => setHoverValue(100)}
+              onMouseLeave={() => setIsHovering(false)}
+            >
+              Joelle Hsu
+            </h1>
+            <div
+              className="opacity-50 hover:opacity-100 transition-opacity duration-300 z-10  w-fit"
+              onMouseOver={() => setHoverValue(10)}
+              onMouseLeave={() => setIsHovering(false)}
+            >
+              <FlipWords
+                words={["VIOLIST", "MUSICIAN", "SOLOIST"]}
+                duration={5000}
+                className={`${isWide && "pl-10"} text-xl`}
+              />
+            </div>
+          </div>
+          <div
+            className={`opacity-80 leading-8 tracking-wide font-normal w-full text-sm max-h-96 overflow-y-scroll`}
+            onMouseOver={() => setHoverValue(10)}
+            onMouseLeave={() => setIsHovering(false)}
+          >
+            Singaporean violist Joelle Hsu is currently pursuing her master’s
+            degree at the Juilliard School, under tutelage of Hsin-Yun Huang.
+            She has appeared as a soloist with the Baden-Baden Philharmonie,
+            Singapore National Youth Orchestra and MacPherson Philharmonic
+            Orchestra.
+            <br />
+            <br /> Throughout her career, Joelle has had the privilege to study
+            closely with Nobuko Imai, Máté Szücs and Manchin Zhang. Recently,
+            Joelle was a participant of the 2024 Carl Flesch Akademie and was
+            awarded the PIRASTRO Award for her outstanding performance. <br />
+            <br />
+            While travelling to share her love of the viola, Joelle enjoys
+            hunting for new cafes, as well sharing with new friends and
+            colleagues about her culture and food from back home!
+          </div>
+        </div>
+      </div>
+      <div className="absolute top-0 left-0 w-full h-full -z-10">
+        {/* black overlay */}
+        <div className="absolute top-0 left-0 w-full h-full bg-black opacity-80"></div>
+        <Image
+          className={`absolute ${
+            !isWide ? "object-cover" : "object-contain translate-x-1/4"
+          } h-full -z-10`}
+          src="/images/dark-smile.jpg"
+          alt="Joelle Hsu | Violist"
+          width={1920}
+          height={1080}
+          priority
+        />
+      </div>
+    </>
+  );
+};
+
+// unused
+export const Main = () => {
+  return (
+    <>
+      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
+        <div></div>
+      </main>
+    </>
+  );
+};
+
+const Nav = () => {
+  const { setIsHovering, setHoverValue } = useCursor();
+
+  return (
+    <Button
+      className={
+        "font-normal opacity-50 hover:opacity-100 hover:scale-105 transition-all duration-300"
+      }
+      color="white"
+      onMouseOver={() => setHoverValue(30)}
+      onMouseLeave={() => setIsHovering(false)}
+      variant={"transparent"}
+    >
+      Home
+    </Button>
+  );
+};
