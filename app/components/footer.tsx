@@ -1,0 +1,149 @@
+"use client";
+import { TriangleIcon, Mail, Instagram, Youtube } from "lucide-react";
+import * as motion from "motion/react-client";
+import { useCursor } from "./Cursor/context/CursorContext";
+
+function ArrowIcon() {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M2.07102 11.3494L0.963068 10.2415L9.2017 1.98864H2.83807L2.85227 0.454545H11.8438V9.46023H10.2955L10.3097 3.09659L2.07102 11.3494Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export default function Footer() {
+  const { setIsHovering, setHoverValue } = useCursor();
+
+  return (
+    <footer className="mb-16 mt-16">
+      <p className="text-neutral-800 text-sm">Social media</p>
+      <ul className="font-sm mt-2 flex flex-col space-x-0 space-y-2 text-neutral-500 md:flex-row md:space-x-4 md:space-y-0">
+        <li>
+          <motion.a
+            className="flex items-center transition-all hover:text-neutral-100"
+            rel="noopener noreferrer"
+            target="_blank"
+            href="https://www.instagram.com/joellehsu?igsh=ZThvMzF2aGk5dTZp&utm_source=qr"
+            whileHover="hover"
+            initial="initial"
+            onMouseOver={() => setHoverValue(10)}
+            onMouseLeave={() => setIsHovering(false)}
+            variants={{
+              initial: {},
+              hover: {},
+            }}
+          >
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: 0,
+                width: 0,
+              }}
+              variants={{
+                hover: { rotate: 90, scale: 1, opacity: 1, width: 12 },
+              }}
+              transition={{ type: "spring", damping: 40, stiffness: 500 }}
+            >
+              <TriangleIcon size={12} fill="#b217e6" stroke="none" />
+            </motion.div>
+            <motion.div
+              initial={{
+                marginLeft: 0,
+              }}
+              variants={{
+                hover: { marginLeft: 4 },
+              }}
+              transition={{ type: "spring", damping: 40, stiffness: 500 }}
+            >
+              <p className="h-6">Instagram</p>
+            </motion.div>
+          </motion.a>
+        </li>
+        <li>
+          <motion.a
+            className="flex items-center transition-all hover:text-neutral-100"
+            rel="noopener noreferrer"
+            target="_blank"
+            href="https://www.youtube.com/@joellehsuviola"
+            whileHover="hover"
+            initial="initial"
+            onMouseOver={() => setHoverValue(10)}
+            onMouseLeave={() => setIsHovering(false)}
+          >
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: 0,
+                width: 0,
+              }}
+              variants={{
+                hover: { rotate: 90, scale: 1, opacity: 1, width: 12 },
+              }}
+              transition={{ type: "spring", damping: 40, stiffness: 500 }}
+            >
+              <TriangleIcon size={12} fill="#FF0000" stroke="none" />
+            </motion.div>
+            <motion.div
+              initial={{
+                marginLeft: 0,
+              }}
+              variants={{
+                hover: { marginLeft: 4 },
+              }}
+              transition={{ type: "spring", damping: 40, stiffness: 500 }}
+            >
+              <p className="h-6">YouTube</p>
+            </motion.div>
+          </motion.a>
+        </li>
+        <li>
+          <motion.a
+            className="flex items-center transition-all hover:text-neutral-100"
+            href="mailto:joellehsu.viola@gmail.com"
+            whileHover="hover"
+            initial="initial"
+            onMouseOver={() => setHoverValue(10)}
+            onMouseLeave={() => setIsHovering(false)}
+          >
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: 0,
+                width: 0,
+              }}
+              variants={{
+                hover: { rotate: 90, scale: 1, opacity: 1, width: 12 },
+              }}
+              transition={{ type: "spring", damping: 40, stiffness: 500 }}
+            >
+              <TriangleIcon size={12} fill="#16c1ff" stroke="none" />
+            </motion.div>
+            <motion.div
+              initial={{
+                marginLeft: 0,
+              }}
+              variants={{
+                hover: { marginLeft: 4 },
+              }}
+              transition={{ type: "spring", damping: 40, stiffness: 500 }}
+            >
+              <p className="h-6">Email</p>
+            </motion.div>
+          </motion.a>
+        </li>
+      </ul>
+      <p className="mt-8 text-neutral-800 text-sm">
+        ©{new Date().getFullYear()} Joelle Hsu
+      </p>
+    </footer>
+  );
+}
