@@ -30,10 +30,12 @@ export const metadata: Metadata = {
     default: "Joelle Hsu | Violist",
     template: "%s | Joelle Hsu",
   },
-  description: "Personal portfolio of Joelle Hsu - Violist",
+  description:
+    "Singaporean violist Joelle Hsu, pursuing her master's at Juilliard, has performed with orchestras including the Baden-Baden Philharmonie and received the PIRASTRO Award at the 2024 Carl Flesch Akademie.",
   openGraph: {
     title: "Joelle Hsu | Violist",
-    description: "Personal portfolio of Joelle Hsu - Violist",
+    description:
+      "Singaporean violist Joelle Hsu, pursuing her master's at Juilliard, has performed with orchestras including the Baden-Baden Philharmonie and received the PIRASTRO Award at the 2024 Carl Flesch Akademie.",
     url: baseUrl,
     siteName: "Joelle Hsu Portfolio",
     locale: "en_US",
@@ -53,7 +55,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Joelle Hsu | Violist",
-    description: "Personal portfolio of Joelle Hsu - Violist",
+    description:
+      "Singaporean violist Joelle Hsu, pursuing her master's at Juilliard, has performed with orchestras including the Baden-Baden Philharmonie and received the PIRASTRO Award at the 2024 Carl Flesch Akademie.",
   },
   authors: [{ name: "Joelle Hsu" }],
   creator: "Joelle Hsu",
@@ -84,19 +87,19 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        "text-[#E8E8E8] bg-[#080808]",
+        "text-[#E8E8E8] bg-black",
         librecaslon.variable,
         inter.variable
       )}
     >
-      <body className="antialiased max-w-xl mx-4 mt-8 lg:ml-96 relative">
+      <body className="antialiased max-w-xl mx-4 mt-8 md:ml-32 lg:ml-40 xl:ml-96 relative">
         <div className="fixed z-10 opacity-40">
           <Noise />
         </div>
         <div className="fixed inset-0 -z-10  max-h-[1080px] overflow-hidden ">
           <ImageBg />
         </div>
-        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0 relative">
+        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 lg:px-0 relative">
           <CursorProvider>
             <Navbar />
             {children}

@@ -2,13 +2,19 @@
 import { useMedia } from "react-use";
 import { useCursor } from "../../Cursor/context/CursorContext";
 import { FlipWords } from "../../flip-words";
+import FadeContent from "app/components/fade-content";
 
 const Hero = () => {
-  const isWide = useMedia("(min-width: 1200px)", true);
+  const isWide = useMedia("(min-width: 700px)", true);
   const { setIsHovering, setHoverValue } = useCursor();
   return (
-    <>
-      <div className={`w-screen h-fit pt-24 lg:px-0 cursor-default`}>
+    <section className="w-[calc(100vw-2rem)] lg:w-full lg:min-w-[60vw] h-fit pt-16 lg:px-0 cursor-default">
+      <FadeContent
+        blur={true}
+        duration={700}
+        easing="ease-out"
+        initialOpacity={0}
+      >
         <div>
           <h1
             className={"text-5xl sm:text-7xl lg:text-9xl w-fit"}
@@ -17,7 +23,7 @@ const Hero = () => {
           >
             Joelle Hsu
           </h1>
-          <div
+          <h2
             className="opacity-50 hover:opacity-100 transition-opacity duration-300 z-10 w-fit font-sans"
             onMouseOver={() => setHoverValue(10)}
             onMouseLeave={() => setIsHovering(false)}
@@ -27,10 +33,19 @@ const Hero = () => {
               duration={5000}
               className={`${isWide && "pl-10"} text-xl`}
             />
-          </div>
+          </h2>
         </div>
-        <div
-          className={`opacity-80 leading-8 tracking-wide font-normal w-full max-w-[calc(100vw-3rem)] md:max-w-[720px] text-sm max-h-96 overflow-y-scroll font-sans text-justify`}
+      </FadeContent>
+
+      <FadeContent
+        blur={false}
+        duration={1000}
+        easing="ease-out"
+        initialOpacity={0}
+        delay={1000}
+      >
+        <p
+          className={`opacity-80 leading-8 mt-2 tracking-wide font-normal w-full max-w-[calc(100vw-3rem)] md:max-w-[720px] text-sm max-h-96 overflow-y-scroll font-sans text-justify pr-4`}
           onMouseOver={() => setHoverValue(10)}
           onMouseLeave={() => setIsHovering(false)}
         >
@@ -47,9 +62,9 @@ const Hero = () => {
           While travelling to share her love of the viola, Joelle enjoys hunting
           for new cafes, as well sharing with new friends and colleagues about
           her culture and food from back home!
-        </div>
-      </div>
-    </>
+        </p>
+      </FadeContent>
+    </section>
   );
 };
 export default Hero;
