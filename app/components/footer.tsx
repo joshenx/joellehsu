@@ -1,9 +1,9 @@
 "use client";
-import { TriangleIcon, Mail, Instagram, Youtube } from "lucide-react";
+import { TriangleIcon } from "lucide-react";
 import * as motion from "motion/react-client";
+import { useState } from "react";
 import { useCursor } from "./Cursor/context/CursorContext";
 import AnimatedContent from "./animated-content";
-import { useState } from "react";
 import { CheckIcon, CopyIcon } from "./icons/copy";
 
 function ArrowIcon() {

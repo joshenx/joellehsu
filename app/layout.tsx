@@ -12,6 +12,7 @@ import ClickSpark from "./components/click-spark";
 import Dither from "./components/dither";
 import ImageBg from "./components/sections/hero/image-bg";
 import { CursorProvider } from "./components/Cursor/context/CursorContext";
+import ScrollProgress from "./components/scroll-progress";
 
 const librecaslon = Libre_Caslon_Display({
   weight: "400",
@@ -93,6 +94,7 @@ export default function RootLayout({
       )}
     >
       <body className="antialiased max-w-xl mx-4 mt-8 md:ml-32 lg:ml-40 xl:ml-96 relative">
+        <ScrollProgress />
         <div className="fixed z-10 opacity-40">
           <Noise />
         </div>
