@@ -3,6 +3,8 @@ import { TriangleIcon, Mail, Instagram, Youtube } from "lucide-react";
 import * as motion from "motion/react-client";
 import { useCursor } from "./Cursor/context/CursorContext";
 import AnimatedContent from "./animated-content";
+import { useState } from "react";
+import { CheckIcon, CopyIcon } from "./icons/copy";
 
 function ArrowIcon() {
   return (
@@ -20,6 +22,42 @@ function ArrowIcon() {
     </svg>
   );
 }
+
+const EmailTooltip = () => {
+  const [copied, setCopied] = useState(false);
+  const email = "joellehsu.viola@gmail.com";
+
+  const copyToClipboard = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    await navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div
+      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 bg-black/90 rounded-lg shadow-lg border border-white/10 flex items-center gap-2 text-white whitespace-nowrap"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }}
+    >
+      <span className="text-sm cursor-text">{email}</span>
+      <button
+        onClick={copyToClipboard}
+        className="p-1 hover:bg-white/10 rounded transition-colors"
+        title="Copy to clipboard"
+      >
+        {copied ? (
+          <CheckIcon className="w-4 h-4 text-green-400" />
+        ) : (
+          <CopyIcon className="w-4 h-4" />
+        )}
+      </button>
+    </div>
+  );
+};
 
 export default function Footer() {
   const { setIsHovering, setHoverValue } = useCursor();
@@ -117,10 +155,10 @@ export default function Footer() {
               </motion.div>
             </motion.a>
           </li>
-          <li>
+          <li className="relative group">
             <motion.a
-              className="flex items-center transition-all hover:text-neutral-100"
               href="mailto:joellehsu.viola@gmail.com"
+              className="flex items-center transition-all hover:text-neutral-100"
               whileHover="hover"
               initial="initial"
               onMouseOver={() => setHoverValue(10)}
@@ -151,6 +189,10 @@ export default function Footer() {
                 <p className="h-6">Email</p>
               </motion.div>
             </motion.a>
+
+            <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+              <EmailTooltip />
+            </div>
           </li>
         </ul>
         <p className="mt-8 text-neutral-800 text-sm">
