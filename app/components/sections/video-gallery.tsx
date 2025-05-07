@@ -106,12 +106,13 @@ export default function VideoGallery() {
               key={video.id}
               transition={{
                 duration: 0.8,
-                delay: 0.3 + index * 0.1,
-                ease: "easeOut",
+                delay: 0,
+                type: "spring",
+                stiffness: 300,
+                damping: 20,
               }}
               className="relative aspect-video overflow-hidden rounded-lg cursor-pointer opacity-50 hover:opacity-100 transition-opacity"
               whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
               onClick={() => setSelectedVideo(video.id)}
             >
               <img
