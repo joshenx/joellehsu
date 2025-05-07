@@ -71,7 +71,7 @@ export default function Footer() {
       initialOpacity={0}
       animateOpacity
       scale={1}
-      delay={2000}
+      delay={0}
       threshold={0.2}
     >
       <footer className="mb-16 mt-16">
