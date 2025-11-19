@@ -1,4 +1,4 @@
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Libre_Caslon_Display, Inter } from "next/font/google";
@@ -28,19 +28,27 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Joelle Hsu | Violist",
+    default: "Joelle Hsu | Juilliard-Trained Violist",
     template: "%s | Joelle Hsu",
   },
   description:
-    "Singaporean violist Joelle Hsu, pursuing her master's at Juilliard, has performed with orchestras including the Baden-Baden Philharmonie and received the PIRASTRO Award at the 2024 Carl Flesch Akademie.",
+    "Juilliard-trained violist Joelle Hsu performs internationally as soloist and orchestral musician. Based between Singapore and Oslo, she appears with the Singapore Symphony Orchestra, Baden-Baden Philharmonie, and Oslo Filharmonien while studying under Lars Anders Tomter.",
   openGraph: {
-    title: "Joelle Hsu | Violist",
+    title: "Joelle Hsu | Juilliard-Trained Violist",
     description:
-      "Singaporean violist Joelle Hsu, pursuing her master's at Juilliard, has performed with orchestras including the Baden-Baden Philharmonie and received the PIRASTRO Award at the 2024 Carl Flesch Akademie.",
+      "Juilliard-trained violist Joelle Hsu performs internationally as soloist and orchestral musician. Based between Singapore and Oslo, she appears with the Singapore Symphony Orchestra, Baden-Baden Philharmonie, and Oslo Filharmonien while studying under Lars Anders Tomter.",
     url: baseUrl,
     siteName: "Joelle Hsu Portfolio",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/images/dark-smile.png",
+        width: 1200,
+        height: 630,
+        alt: "Joelle Hsu | Violist",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -55,25 +63,33 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joelle Hsu | Violist",
+    title: "Joelle Hsu | Juilliard-Trained Violist",
     description:
-      "Singaporean violist Joelle Hsu, pursuing her master's at Juilliard, has performed with orchestras including the Baden-Baden Philharmonie and received the PIRASTRO Award at the 2024 Carl Flesch Akademie.",
+      "Juilliard-trained violist Joelle Hsu performs internationally as soloist and orchestral musician. Based between Singapore and Oslo, she appears with the Singapore Symphony Orchestra, Baden-Baden Philharmonie, and Oslo Filharmonien.",
+    images: ["/images/dark-smile.png"],
   },
   authors: [{ name: "Joelle Hsu" }],
   creator: "Joelle Hsu",
   keywords: [
     "Joelle Hsu",
-    "Violist",
-    "Soloist",
-    "Singapore",
-    "Oslo",
-    "Music",
-    "Orchestra",
-    "Performance Videos",
-    "Chamber Music",
-    "Classical Music",
-    "Viola Performance",
-    "Concert Videos",
+    "Juilliard violist",
+    "Violist soloist",
+    "Singapore violist",
+    "Oslo violist",
+    "Classical musician",
+    "Viola performance",
+    "Chamber music",
+    "Singapore Symphony Orchestra",
+    "Baden-Baden Philharmonie",
+    "Oslo Filharmonien",
+    "Lars Anders Tomter",
+    "Juilliard School graduate",
+    "International soloist",
+    "Professional violist",
+    "Concert videos",
+    "Classical music Singapore",
+    "Hsin-Yun Huang",
+    "Manchin Zhang",
   ],
 };
 

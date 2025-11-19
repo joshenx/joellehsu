@@ -29,7 +29,7 @@ const Hero = () => {
       >
         <div>
           <h1
-            className={"text-5xl sm:text-7xl lg:text-9xl w-fit"}
+            className={"text-5xl sm:text-7xl lg:text-9xl w-fit cursor-none"}
             onMouseOver={() => setHoverValue(100)}
             onMouseLeave={() => setIsHovering(false)}
           >
@@ -57,7 +57,7 @@ const Hero = () => {
         delay={1000}
       >
         <p
-          className={`opacity-80 leading-8 mt-2 tracking-wide font-normal w-full max-w-[calc(100vw-3rem)] md:max-w-[720px] text-sm max-h-96 overflow-y-scroll font-sans text-justify pr-4`}
+          className={`opacity-80 leading-8 mt-2 tracking-wide font-normal w-full max-w-[calc(100vw-3rem)] md:max-w-[720px] text-sm max-h-96 overflow-y-scroll font-sans text-justify pr-4 cursor-auto`}
           onMouseOver={() => setHoverValue(10)}
           onMouseLeave={() => setIsHovering(false)}
         >
