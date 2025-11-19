@@ -5,6 +5,7 @@ import { useMedia } from "react-use";
 
 const ImageBg = () => {
   const isWide = useMedia("(min-width: 1200px)", true);
+
   return (
     <>
       <div className="absolute top-0 left-0 w-full h-full bg-black opacity-80 z-2"></div>

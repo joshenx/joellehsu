@@ -1,5 +1,8 @@
 "use client";
 import { useMedia } from "react-use";
+import { useRef } from "react";
+import * as motion from "motion/react-client";
+import { useInView } from "motion/react";
 import { useCursor } from "../../Cursor/context/CursorContext";
 import { FlipWords } from "../../flip-words";
 import FadeContent from "app/components/fade-content";
@@ -7,8 +10,17 @@ import FadeContent from "app/components/fade-content";
 const Hero = () => {
   const isWide = useMedia("(min-width: 700px)", true);
   const { setIsHovering, setHoverValue } = useCursor();
+  const heroRef = useRef<HTMLDivElement>(null);
+  const heroInView = useInView(heroRef, {
+    once: false,
+    margin: "0px 0px -50% 0px",
+  });
+
   return (
-    <section className="w-[calc(100vw-2rem)] lg:w-full lg:min-w-[60vw] h-fit pt-16 lg:px-0 cursor-default">
+    <section
+      ref={heroRef}
+      className="w-[calc(100vw-2rem)] lg:w-full lg:min-w-[60vw] h-fit pt-16 lg:px-0 cursor-default relative"
+    >
       <FadeContent
         blur={true}
         duration={700}
@@ -49,21 +61,81 @@ const Hero = () => {
           onMouseOver={() => setHoverValue(10)}
           onMouseLeave={() => setIsHovering(false)}
         >
-          Singaporean violist Joelle Hsu is currently pursuing her master’s
-          degree at the Juilliard School, under tutelage of Hsin-Yun Huang. She
-          has appeared as a soloist with the Baden-Baden Philharmonie, Singapore
-          National Youth Orchestra and MacPherson Philharmonic Orchestra.
+          Joelle is an active and versatile Singaporean violist who has had the
+          opportunity to share her playing across the globe. She has been
+          described as a player with sensitive playing, strong technique and a
+          warm mellow tone.
           <br />
-          <br /> Throughout her career, Joelle has had the privilege to study
-          closely with Nobuko Imai, Máté Szücs and Manchin Zhang. Recently,
-          Joelle was a participant of the 2024 Carl Flesch Akademie and was
-          awarded the PIRASTRO Award for her outstanding performance. <br />
           <br />
-          While travelling to share her love of the viola, Joelle enjoys hunting
-          for new cafes, as well sharing with new friends and colleagues about
-          her culture and food from back home!
+          Through the years, she has appeared as soloist with the Baden-Baden
+          Philharmonie, Singapore National Youth Orchestra and the Macpherson
+          Philharmonic Orchestra. She has also performed numerous solo recitals
+          showcasing the possibilities of the viola by featuring both standard
+          and contemporary repertoire.
+          <br />
+          <br />
+          Passionate about chamber music, Joelle finds opportunities to explore
+          chamber music works with friends and colleagues worldwide,
+          collaborating with artistes such as Nobuko Imai, Alan Kay and Carol
+          Wincenc amongst others. Joelle was frequently invited as Guest Artist
+          with the New Asia Chamber Music Society in New York City and was most
+          recently selected to be part of the Chamber Music Arts Singapore's
+          Homegrown Series, where she is looking forward to performing for the
+          Singaporean audience in the coming seasons.
+          <br />
+          <br />
+          As an orchestra musician, Joelle also frequently performs as part of
+          the Singapore Symphony Orchestra and was also a fellow and full
+          scholarship recipient of Aspen Music Festival and School and Taipei
+          Music Academy and Festival.
+          <br />
+          <br />
+          Joelle currently divides her time between Singapore and Oslo, studying
+          under Lars Anders Tomter and playing in the Oslo Filharmonien as an
+          academist. She previously studied with Hsin-Yun Huang at the Juilliard
+          School and Manchin Zhang at the Yong Siew Toh Conservatory of Music,
+          and remains deeply grateful to Sylvia Khoo, who inspired her musical
+          journey.
+          <br />
+          <br />
+          While travelling to share her love of music, Joelle enjoys hunting for
+          new cafes and reading, as well as sharing with new friends and
+          colleagues about her culture and food from back home.
         </p>
       </FadeContent>
+
+      {/* SCROLL Indicator */}
+      {heroInView && (
+        <FadeContent delay={2000}>
+          <motion.div
+            className="absolute -bottom-16 left-1/2 -translate-x-1/2 opacity-20 flex flex-col items-center justify-center"
+            animate={{
+              y: [0, 10, 0],
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <p className="text-white text-sm font-light tracking-wider">
+              SCROLL
+            </p>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
+          </motion.div>
+        </FadeContent>
+      )}
     </section>
   );
 };
