@@ -77,6 +77,7 @@ export default function Concerts() {
 
   return (
     <motion.section
+      id="concerts"
       ref={ref}
       initial={{ opacity: 0, y: 50 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
@@ -97,8 +98,8 @@ export default function Concerts() {
         {upcomingConcerts.map((concert, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 0 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 0 }}
             transition={{
               duration: 0.8,
               delay: 0.3 + index * 0.1,

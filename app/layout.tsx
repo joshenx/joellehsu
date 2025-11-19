@@ -28,13 +28,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Joelle Hsu | Juilliard-Trained Violist",
+    default: "Joelle Hsu | Violist",
     template: "%s | Joelle Hsu",
   },
   description:
     "Juilliard-trained violist Joelle Hsu performs internationally as soloist and orchestral musician. Based between Singapore and Oslo, she appears with the Singapore Symphony Orchestra, Baden-Baden Philharmonie, and Oslo Filharmonien while studying under Lars Anders Tomter.",
   openGraph: {
-    title: "Joelle Hsu | Juilliard-Trained Violist",
+    title: "Joelle Hsu | Violist",
     description:
       "Juilliard-trained violist Joelle Hsu performs internationally as soloist and orchestral musician. Based between Singapore and Oslo, she appears with the Singapore Symphony Orchestra, Baden-Baden Philharmonie, and Oslo Filharmonien while studying under Lars Anders Tomter.",
     url: baseUrl,
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joelle Hsu | Juilliard-Trained Violist",
+    title: "Joelle Hsu | Violist",
     description:
       "Juilliard-trained violist Joelle Hsu performs internationally as soloist and orchestral musician. Based between Singapore and Oslo, she appears with the Singapore Symphony Orchestra, Baden-Baden Philharmonie, and Oslo Filharmonien.",
     images: ["/images/dark-smile.png"],

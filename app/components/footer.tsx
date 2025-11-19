@@ -58,8 +58,8 @@ export default function Footer() {
       threshold={0.2}
     >
       <footer className="mb-16 mt-16">
-        <p className="text-neutral-800 text-sm">Social media</p>
-        <ul className="font-sm mt-2 flex flex-col space-x-0 space-y-2 text-neutral-500 md:flex-row md:space-x-4 md:space-y-0">
+        <p className="text-white/20 text-sm">Social media</p>
+        <ul className="font-sm mt-2 flex flex-col space-x-0 space-y-2 text-white/40 md:flex-row md:space-x-4 md:space-y-0">
           <li>
             <motion.a
               className="flex items-center transition-all hover:text-neutral-100"
