@@ -1,9 +1,14 @@
 "use client";
 
 import * as motion from "motion/react-client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useInView } from "motion/react";
 import { useCursor } from "../Cursor/context/CursorContext";
+
+interface RepertoireItem {
+  composer: string;
+  piece: string;
+}
 
 interface Concert {
   date: string;
@@ -12,6 +17,7 @@ interface Concert {
   venue: string;
   location: string;
   link?: string;
+  repertoire?: RepertoireItem[];
 }
 
 const concerts: Concert[] = [
@@ -21,12 +27,19 @@ const concerts: Concert[] = [
     title: "Musical Landscapes",
     venue: "Norges musikkhøgskole",
     location: "Oslo",
+    repertoire: [
+      { composer: "J. Svendsen", piece: "String Quintet in C major" },
+      { composer: "W.A Mozart", piece: "Viola Quintet in Eb Major" },
+    ],
   },
   {
     date: "29 Nov 2025",
     title: "Bratsj Klassekonzert",
     venue: "Norges musikkhøgskole",
     location: "Oslo",
+    repertoire: [
+      { composer: "J.S Bach", piece: "Violin Sonata no. 2 Grave and Fuga" },
+    ],
   },
   {
     date: "13 Dec 2025",
@@ -51,6 +64,19 @@ export default function Concerts() {
     once: true,
     margin: "0px 0px -200px 0px",
   });
+  const [expandedRepertoire, setExpandedRepertoire] = useState<Set<number>>(
+    new Set()
+  );
+
+  const toggleRepertoire = (index: number) => {
+    const newExpanded = new Set(expandedRepertoire);
+    if (newExpanded.has(index)) {
+      newExpanded.delete(index);
+    } else {
+      newExpanded.add(index);
+    }
+    setExpandedRepertoire(newExpanded);
+  };
 
   // Filter concerts to only show upcoming ones
   const upcomingConcerts = concerts.filter((concert) => {
@@ -124,6 +150,64 @@ export default function Concerts() {
                     {concert.venue && concert.location && ", "}
                     {concert.location}
                   </p>
+                )}
+
+                {/* Repertoire Section */}
+                {concert.repertoire && (
+                  <div className="mt-3">
+                    <button
+                      onClick={() => toggleRepertoire(index)}
+                      className={`${
+                        expandedRepertoire.has(index)
+                          ? "text-white/60"
+                          : "text-white/20"
+                      } hover:text-white/80 text-xs font-light tracking-wider transition-colors duration-300 cursor-pointer flex items-center gap-2`}
+                      onMouseOver={() => setHoverValue(15)}
+                      onMouseLeave={() => setIsHovering(false)}
+                    >
+                      PROGRAMME
+                      <motion.svg
+                        animate={{
+                          rotate: expandedRepertoire.has(index) ? 180 : 0,
+                        }}
+                        transition={{ duration: 0.2 }}
+                        className="w-3 h-3"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </motion.svg>
+                    </button>
+
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        height: expandedRepertoire.has(index) ? "auto" : 0,
+                        opacity: expandedRepertoire.has(index) ? 1 : 0,
+                      }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-2 pt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 border-t border-white/10">
+                        {concert.repertoire.map((item, itemIndex) => (
+                          <div key={itemIndex} className="contents text-xs">
+                            <div className="text-white/50 text-right font-mono">
+                              {item.composer}
+                            </div>
+                            <div className="text-white/80 italic font-light">
+                              {item.piece}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </div>
                 )}
               </div>
               {concert.link && (
