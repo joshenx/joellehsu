@@ -68,7 +68,7 @@ export default function VideoGallery() {
       >
         Gallery
       </motion.h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-h-[100vh] -translate-x-4 lg:max-h-[400px] p-4 overflow-y-auto overflow-x-hidden">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4 lg:max-h-[400px] lg:overflow-y-auto lg:overflow-x-hidden lg:-translate-x-4">
         {videos.map((video, index) => (
           <motion.div
             key={video.id}
