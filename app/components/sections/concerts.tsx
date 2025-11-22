@@ -131,7 +131,7 @@ export default function Concerts() {
               delay: 0.3 + index * 0.1,
               ease: "easeOut",
             }}
-            className="border-l-2 border-white/20 pl-6 hover:border-[--sh-highlight]/80 hover:border-l-4 transition-all duration-300"
+            className="border-l-2 border-white/20 pl-6 hover:border-[--sh-highlight]/80 transition-colors duration-300"
             onMouseOver={() => setHoverValue(20)}
             onMouseLeave={() => setIsHovering(false)}
           >
@@ -191,7 +191,13 @@ export default function Concerts() {
                         height: expandedRepertoire.has(index) ? "auto" : 0,
                         opacity: expandedRepertoire.has(index) ? 1 : 0,
                       }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      transition={{
+                        height: { duration: 0.3, ease: "easeInOut" },
+                        opacity: {
+                          duration: 0.2,
+                          delay: expandedRepertoire.has(index) ? 0.1 : 0,
+                        },
+                      }}
                       className="overflow-hidden"
                     >
                       <div className="mt-2 pt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 border-t border-white/10">
