@@ -22,7 +22,7 @@
     "lucide-react": "^0.483.0",
     "motion": "^12.5.0",
     "next": "canary",
-    "next-mdx-remote": "^4.4.1",
+    "next-mdx-remote": "^6.0.0",
     "postcss": "^8.4.35",
     "postprocessing": "^6.37.1",
     "react": "18.2.0",
