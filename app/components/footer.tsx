@@ -8,7 +8,7 @@ import { CheckIcon, CopyIcon } from "./icons/copy";
 
 const EmailTooltip = () => {
   const [copied, setCopied] = useState(false);
-  const email = "joellehsu.viola@gmail.com";
+  const email = "minjoelle@gmail.com";
 
   const copyToClipboard = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -140,7 +140,7 @@ export default function Footer() {
           </li>
           <li className="relative group">
             <motion.a
-              href="mailto:joellehsu.viola@gmail.com"
+              href="mailto:minjoelle@gmail.com"
               className="flex items-center transition-all hover:text-neutral-100"
               whileHover="hover"
               initial="initial"
