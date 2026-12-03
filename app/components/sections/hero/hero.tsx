@@ -61,46 +61,48 @@ const Hero = () => {
           onMouseOver={() => setHoverValue(10)}
           onMouseLeave={() => setIsHovering(false)}
         >
-          Joelle is an active and versatile Singaporean violist who has had the
-          opportunity to share her playing across the globe. She has been
-          described as a player with sensitive playing, strong technique and a
-          warm mellow tone.
+          Joelle is a Singaporean violist whose musical journey has taken her
+          across Asia, Europe and the United States. Known for her sensitive
+          musicianship, assured technique and warm, mellow tone, she is drawn to
+          the many possibilities of the viola, both as a solo instrument and in
+          collaboration with other musicians. She is currently studying with
+          Lars Anders Tomter at the Norwegian Academy of Music and is an
+          academist with the Oslo Philharmonic Orchestra.
           <br />
           <br />
-          Through the years, she has appeared as soloist with the Baden-Baden
-          Philharmonie, Singapore National Youth Orchestra and the Macpherson
-          Philharmonic Orchestra. She has also performed numerous solo recitals
-          showcasing the possibilities of the viola by featuring both standard
-          and contemporary repertoire.
+          Chamber music collaboration holds a special place in Joelle's musical
+          life and she has explored a wide range of the chamber music
+          repertoire. She has been featured as a Homegrown Series musician with
+          Chamber Music Arts Singapore and invited as a Guest Artist by the New
+          Asia Chamber Music Society in New York City. Her musical experiences
+          have also brought her together with musicians including Colin Carr,
+          Nobuko Imai, Alasdair Beatson, Åre Sandbakken and Carol Wincenc.
           <br />
           <br />
-          Passionate about chamber music, Joelle finds opportunities to explore
-          chamber music works with friends and colleagues worldwide,
-          collaborating with artistes such as Nobuko Imai, Alan Kay and Carol
-          Wincenc amongst others. Joelle was frequently invited as Guest Artist
-          with the New Asia Chamber Music Society in New York City and was most
-          recently selected to be part of the Chamber Music Arts Singapore's
-          Homegrown Series, where she is looking forward to performing for the
-          Singaporean audience in the coming seasons.
+          As a soloist, Joelle has performed with the Baden-Baden Philharmonie,
+          Singapore National Youth Orchestra and MacPherson Philharmonic
+          Orchestra. She has presented recitals featuring both standard and
+          contemporary repertoire, with a particular interest in exploring the
+          expressive range of the viola. She enjoys the process of shaping
+          recital programmes and finding connections between works, composers
+          and different musical worlds.
           <br />
           <br />
-          As an orchestra musician, Joelle also frequently performs as part of
-          the Singapore Symphony Orchestra and was also a fellow and full
-          scholarship recipient of Aspen Music Festival and School and Taipei
-          Music Academy and Festival.
+          Alongside her solo and chamber music activities, Joelle is an active
+          orchestral musician and regularly performs with the Singapore Symphony
+          Orchestra. She has been a fellow and full scholarship recipient of the
+          Aspen Music Festival and School and the Taipei Music Academy and
+          Festival. She is also interested in historical performance practice
+          and the distinctive sounds of period instruments, performing with Red
+          Dot Baroque and having worked with Robert Mealy and Kristin von der
+          Goltz.
           <br />
           <br />
-          Joelle currently divides her time between Singapore and Oslo, studying
-          under Lars Anders Tomter and playing in the Oslo Filharmonien as an
-          academist. She previously studied with Hsin-Yun Huang at the Juilliard
-          School and Manchin Zhang at the Yong Siew Toh Conservatory of Music,
-          and remains deeply grateful to Sylvia Khoo, who inspired her musical
-          journey.
-          <br />
-          <br />
-          While travelling to share her love of music, Joelle enjoys hunting for
-          new cafes and reading, as well as sharing with new friends and
-          colleagues about her culture and food from back home.
+          Joelle holds a Master of Music in Viola Performance from The Juilliard
+          School, where she studied with Hsin-Yun Huang, and a Bachelor of Music
+          from the Yong Siew Toh Conservatory of Music, where she studied with
+          Manching Zhang. She remains grateful to the teachers and mentors who
+          have shaped her musical development and continue to inspire her.
         </p>
       </FadeContent>
 
